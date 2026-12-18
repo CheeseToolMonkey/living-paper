@@ -565,7 +565,8 @@ add("您好。这里可以就研究路线、JSMTO 与 WIPPO 提问：研究问�
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const ST={claude:"由 LLM 依据论文代答，不是作者本人实时回复",ds:"由 LLM 依据论文代答，不是作者本人实时回复",local:"依据论文预先写好的回答，不是作者本人实时回复"};
 /* 公开访问用的 DeepSeek 代理地址（密钥保存在代理服务器上，不在网页里）。部署代理后把地址填在这里。 */
-const DS_PROXY='https://zx-deepseek.891887995.workers.dev';
+const DS_PROXY='https://api.zhaoxingwang.cn';
+const DS_PROXY_ALT='https://zx-deepseek.891887995.workers.dev';
 const DS_DEFAULT='deepseek-v4-pro';
 let dsKey=LS.get('ds_key'),dsModel=LS.get('ds_model')||DS_DEFAULT;
 if(DS_PROXY)$('dsbox').hidden=true;
@@ -578,9 +579,10 @@ if(window.claude?.use)window.claude.use("sample").then(x=>{smp=x;setStat()}).cat
 async function deep(q,el){
  const msgs=[{role:'system',content:SYS}];hist.slice(-4).forEach(([u,a])=>{msgs.push({role:'user',content:u});msgs.push({role:'assistant',content:a})});msgs.push({role:'user',content:q});
  const viaProxy=!!DS_PROXY&&!dsKey;
- const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let r;
- try{r=await fetch(viaProxy?DS_PROXY:'https://api.deepseek.com/chat/completions',{method:'POST',headers:viaProxy?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+dsKey},body:JSON.stringify({model:viaProxy?DS_DEFAULT:dsModel,messages:msgs,stream:true,max_tokens:1600,temperature:0.3}),signal:ac.signal})}catch(err){clearTimeout(tm);const e2=new Error('NET');e2.net=true;throw e2}
- clearTimeout(tm);
+ const urls=viaProxy?[DS_PROXY,DS_PROXY_ALT]:['https://api.deepseek.com/chat/completions'];let r;
+ for(const u of urls){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  try{r=await fetch(u,{method:'POST',headers:viaProxy?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+dsKey},body:JSON.stringify({model:viaProxy?DS_DEFAULT:dsModel,messages:msgs,stream:true,max_tokens:1600,temperature:0.3}),signal:ac.signal});clearTimeout(tm);break}catch(err){clearTimeout(tm);r=null}}
+ if(!r){const e2=new Error('NET');e2.net=true;throw e2}
  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error('DeepSeek 返回 '+r.status+(t?'：'+t.slice(0,120):''))}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
