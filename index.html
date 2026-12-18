@@ -257,41 +257,65 @@ ol.pubs{padding-left:1.4em}ol.pubs li{margin:.5rem 0;line-height:1.7}
 #rmap .tt{font-family:Spectral,"Noto Serif SC",serif;font-weight:600;font-size:17px}
 #rmap a:hover .nd,#rmap a:focus .nd{stroke-width:2.5}
 .who{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.who img{width:120px;height:160px;object-fit:cover;border:1px solid #ddd;border-radius:2px;flex:none}.who .authors{margin:0 0 4px}.who .aff{margin:2px 0}
+.home{border-bottom:1px solid var(--ln);padding:52px max(5vw,16px) 44px}
+.home .nm h1{font-family:Spectral,"Noto Serif SC",serif;font-size:40px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.2}
+.home .nm h1 span{font-size:22px;font-weight:400;color:var(--mut);margin-left:14px;letter-spacing:0}
+.home .pos{font-size:15px;color:var(--mut);margin:4px 0}
+.home .lk{margin:16px 0 0;font-size:14px}.home .lk a{color:#1d2bd8;text-decoration:none;margin-right:22px;border-bottom:1px solid transparent}.home .lk a:hover{border-bottom-color:#1d2bd8}
+.home .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;margin-top:30px;padding-top:26px;border-top:1.5px solid var(--ink)}
+.home h2.h{font-family:Spectral,"Noto Serif SC",serif;font-size:18px;font-weight:600;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+.home .cols p{font-size:15.5px;line-height:1.85;text-align:justify;margin:0 0 14px}
+.home ul.ri{margin:0 0 6px;padding-left:1.2em;line-height:1.9;font-size:15px}
+.home h2.h+p,.home ul.ri{margin-bottom:22px}
+.home ol.sel{list-style:none;padding:0;margin:0 0 26px}.home ol.sel li{padding:10px 0;border-bottom:1px solid #eee;font-size:14.5px;line-height:1.65}.home ol.sel i{color:var(--mut);font-size:13.5px}
+.home .tg{display:inline-block;margin-left:8px;font-size:12px;line-height:1.5;padding:0 6px;border:1px solid #1d2bd8;color:#1d2bd8;border-radius:2px}.home .tg.mu{border-color:#999;color:#666}
+@media(max-width:860px){.home .cols{grid-template-columns:1fr;gap:20px}.home .nm h1{font-size:32px}.home .nm h1 span{display:block;margin:4px 0 0;font-size:18px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <nav aria-label="栏目"><div class="scroll">
-<a href="#top">概述</a><a href="#ask0">问答</a><a href="#route">研究路线</a><a href="#jsmto">JSMTO</a><a href="#prob">WIPPO</a><a href="#exp">实验</a><a href="#icppo">ICPPO</a><a href="#plan">后续计划</a><a href="#lim">讨论与局限</a><a href="#pubs">论文</a>
+<a href="#top">主页</a><a href="#ask0">问答</a><a href="#route">研究路线</a><a href="#jsmto">JSMTO</a><a href="#prob">WIPPO</a><a href="#exp">实验</a><a href="#icppo">ICPPO</a><a href="#plan">后续计划</a><a href="#lim">讨论与局限</a><a href="#pubs">论文</a>
 </div></nav>
 
-<header class="hero" id="top">
-<div class="hl">
-<p class="kick">研究方向 · 卫星辅助高铁网络</p>
-<h1>Mixed-Traffic Scheduling in Satellite-Assisted High-Speed Railway Networks</h1>
-<p class="sub">卫星辅助高铁网络的混合业务调度</p>
-<div class="who"><img src="figs/portrait.jpg" alt="王兆星照片" width="120" height="160"><div><p class="authors">王兆星</p>
-<p class="aff">西安科技大学 计算机科学与技术 硕士研究生</p>
-<p class="aff">指导教师：张尧（西北工业大学计算机学院）、张婧（西安科技大学计算机科学与技术学院）</p></div></div>
-<div class="abs">
-<h3>研究概述</h3>
-<p>星地融合网络使高速铁路能够同时承载两类上行业务：需要即时送达的实时业务，以及可以在容忍窗口内推迟、等待更好传输机会的大流量柔性时限（HVFT）业务。列车高速运动使服务链路与用户间干扰快速变化，功率、地面或卫星回传路径与 HVFT 发送时机在时隙之间相互耦合，调度器必须在不完整、随时间失效的信息下联合决策。</p>
-<p>围绕这一问题，本研究沿三个子问题展开：一是刻画每个用户当下的<b>传输机会</b>，代表工作为 JSMTO（China Communications 录用）；二是刻画可推迟业务的<b>释放紧迫度</b>，代表工作为 WIPPO（IEEE Transactions on Mobile Computing 在审）。三是利用列车自身携带的<b>前瞻链路信息</b>，对应在研工作 ICPPO。前两项工作均在公开的高铁实测链路轨迹上评估。</p>
+<header class="home" id="top"><div class="in">
+<div class="nm">
+<h1>王兆星<span>Zhaoxing Wang</span></h1>
+<p class="pos">硕士研究生 · 计算机科学与技术 · 西安科技大学</p>
+<p class="pos">指导教师：张尧（西北工业大学计算机学院）· 张婧（西安科技大学计算机科学与技术学院）</p>
+<p class="lk"><a href="#route">研究路线</a><a href="#pubs">论文</a><a href="#plan">研究计划</a><a href="#ask0">问答</a></p>
 </div>
-<p class="kw"><b>关键词</b>　高速铁路；星地融合网络；混合业务调度；图神经网络；深度强化学习</p>
+<div class="cols">
+<div>
+<h2 class="h">简介</h2>
+<p>研究星地融合网络中的高速铁路通信，聚焦卫星辅助高铁网络的上行混合业务调度。列车上同时存在需要即时送达的实时业务，以及可以在容忍窗口内推迟、等待更好传输机会的大流量柔性时限（HVFT）业务；列车高速运动使链路与干扰快速变化，功率、回传路径与发送时机在时隙之间相互耦合，调度器必须在不完整、随时间失效的信息下联合决策。</p>
+<p>研究沿三个子问题展开：刻画每个用户当下的<b>传输机会</b>（JSMTO），刻画可推迟业务的<b>释放紧迫度</b>（WIPPO），以及利用列车自身携带的<b>前瞻链路信息</b>（ICPPO，在研）。方法上结合图神经网络、深度强化学习与来自问题结构的先验，并在公开的高铁实测链路轨迹上评估。</p>
+<h2 class="h">研究兴趣</h2>
+<ul class="ri">
+<li>星地融合网络与高速铁路通信</li>
+<li>混合业务调度与流量卸载</li>
+<li>图神经网络与深度强化学习</li>
+<li>结构化先验、时间信用分配与信息价值</li>
+</ul>
 </div>
-<div class="hr meta">
-<figure><img src="figs/wippo_fig1_scenario.png" alt="星地融合高铁网络中的混合业务调度场景图"><figcaption>星地融合高铁网络中的混合业务调度：调度器在每个时隙为每个用户决定发射功率、回传路径与 HVFT 是否释放（WIPPO 论文图 1）。</figcaption></figure>
-<h3 style="margin-top:22px">代表工作 WIPPO 的主要结果（N = 50，保留轨迹测试）</h3>
+<aside>
+<h2 class="h">代表成果</h2>
+<ol class="sel">
+<li><b>WIPPO</b>：面向卫星辅助高铁网络混合业务调度的 Whittle 启发式近端策略优化<br><i>IEEE Transactions on Mobile Computing</i><span class="tg">在审</span></li>
+<li><b>JSMTO</b>：卫星辅助高铁系统混合业务卸载的联合调度<br><i>China Communications</i><span class="tg">录用</span></li>
+<li>卫星辅助高铁网络混合业务流量卸载方法<br><i>西安科技大学学报</i><span class="tg">录用</span></li>
+<li><b>ICPPO</b>：利用列车自身前瞻信息的调度<br><i>在研工作</i><span class="tg mu">猜想阶段</span></li>
+</ol>
+<h2 class="h">WIPPO 主要结果</h2>
 <dl class="res">
 <div><dt>总体平均服务时延</dt><dd>0.0966 s<span>较 NCMGNN–PPO −36.4%</span></dd></div>
 <div><dt>总体 P95 服务时延</dt><dd>0.2264 s<span>较 NCMGNN–PPO −58.9%</span></dd></div>
 <div><dt>跨规模（20–80 用户）</dt><dd>≥ 25.7%<span>低于全部基线的平均时延</span></dd></div>
-<div><dt>单次决策推理</dt><dd>1.852 ms<span>约为 1 s 时隙的 0.2%</span></dd></div>
 </dl>
+</aside>
 </div>
-</header>
+</div></header>
 
 <section class="band" id="ask0"><div class="in talk">
 <div class="chat">
@@ -380,6 +404,7 @@ ol.pubs{padding-left:1.4em}ol.pubs li{margin:.5rem 0;line-height:1.7}
 </ol>
 <h3>思路</h3>
 <p>WIPPO 不让策略从共享回报中独自摸索等待的代价，而是先从可推迟业务本身的结构出发，推导出一个随等待时长增长的释放先验，再交给强化学习在此基础上调整；同时用新的图编码器区分不同用户的传输机会。两部分需要配合：任何一部分单独使用，收益都很有限。</p>
+<figure style="margin-top:14px"><img src="figs/wippo_fig1_scenario.png" alt="星地融合高铁网络中的混合业务调度场景图" loading="lazy"><figcaption>星地融合高铁网络中的混合业务调度：调度器在每个时隙为每个用户决定发射功率、回传路径与 HVFT 是否释放（WIPPO 论文图 1）。</figcaption></figure>
 </div>
 </div></section>
 
