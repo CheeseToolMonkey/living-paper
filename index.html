@@ -255,6 +255,7 @@ ol.pubs{padding-left:1.4em}ol.pubs li{margin:.5rem 0;line-height:1.7}
 #rmap .nd.a+text+text{fill:var(--ink)}
 #rmap .tt{font-family:Spectral,"Noto Serif SC",serif;font-weight:600;font-size:17px}
 #rmap a:hover .nd,#rmap a:focus .nd{stroke-width:2.5}
+.who{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.who img{width:120px;height:160px;object-fit:cover;border:1px solid #ddd;border-radius:2px;flex:none}.who .authors{margin:0 0 4px}.who .aff{margin:2px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -269,8 +270,9 @@ ol.pubs{padding-left:1.4em}ol.pubs li{margin:.5rem 0;line-height:1.7}
 <p class="kick">研究方向 · 卫星辅助高铁网络</p>
 <h1>Mixed-Traffic Scheduling in Satellite-Assisted High-Speed Railway Networks</h1>
 <p class="sub">卫星辅助高铁网络的混合业务调度</p>
-<p class="authors">王兆星</p>
-<p class="aff">指导教师：张尧（西北工业大学计算机学院）、张婧（西安科技大学计算机科学与技术学院）</p>
+<div class="who"><img src="figs/portrait.jpg" alt="王兆星照片" width="120" height="160"><div><p class="authors">王兆星</p>
+<p class="aff">西安科技大学 计算机科学与技术 硕士研究生</p>
+<p class="aff">指导教师：张尧（西北工业大学计算机学院）、张婧（西安科技大学计算机科学与技术学院）</p></div></div>
 <div class="abs">
 <h3>研究概述</h3>
 <p>星地融合网络使高速铁路能够同时承载两类上行业务：需要即时送达的实时业务，以及可以在容忍窗口内推迟、等待更好传输机会的大流量柔性时限（HVFT）业务。列车高速运动使服务链路与用户间干扰快速变化，功率、地面或卫星回传路径与 HVFT 发送时机在时隙之间相互耦合，调度器必须在不完整、随时间失效的信息下联合决策。</p>
