@@ -578,7 +578,9 @@ if(window.claude?.use)window.claude.use("sample").then(x=>{smp=x;setStat()}).cat
 async function deep(q,el){
  const msgs=[{role:'system',content:SYS}];hist.slice(-4).forEach(([u,a])=>{msgs.push({role:'user',content:u});msgs.push({role:'assistant',content:a})});msgs.push({role:'user',content:q});
  const viaProxy=!!DS_PROXY&&!dsKey;
- const r=await fetch(viaProxy?DS_PROXY:'https://api.deepseek.com/chat/completions',{method:'POST',headers:viaProxy?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+dsKey},body:JSON.stringify({model:viaProxy?DS_DEFAULT:dsModel,messages:msgs,stream:true,max_tokens:1600,temperature:0.3})});
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let r;
+ try{r=await fetch(viaProxy?DS_PROXY:'https://api.deepseek.com/chat/completions',{method:'POST',headers:viaProxy?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+dsKey},body:JSON.stringify({model:viaProxy?DS_DEFAULT:dsModel,messages:msgs,stream:true,max_tokens:1600,temperature:0.3}),signal:ac.signal})}catch(err){clearTimeout(tm);const e2=new Error('NET');e2.net=true;throw e2}
+ clearTimeout(tm);
  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error('DeepSeek 返回 '+r.status+(t?'：'+t.slice(0,120):''))}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
@@ -595,7 +597,7 @@ async function askMe(q){
    const r=await smp(msgs,{cache:false,onText:({text})=>{el.textContent=text;$('msgs').scrollTop=1e9}});el.textContent=r.text||local(q)}
   else if(dsKey||DS_PROXY){const t=await deep(q,el);el.textContent=t||local(q)}
   else el.textContent=local(q);
- }catch(e){el.textContent=local(q);const n=add('（实时回答失败，已改用预先写好的回答。'+(e&&e.message?e.message:'')+'）','ai');n.classList.add('note');if(e&&e.code==='not_granted'){smp=null;setStat()}}
+ }catch(e){el.textContent=local(q);const n=add(e&&e.net?'（暂时无法连接实时问答服务，可能是当前网络无法访问该服务。上面是预先写好的回答，可以稍后再试或更换网络。）':'（实时回答失败，已改用预先写好的回答。'+(e&&e.message?e.message:'')+'）','ai');n.classList.add('note');if(e&&e.code==='not_granted'){smp=null;setStat()}}
  hist.push([q,el.textContent]);busy=false;$('send').disabled=false;
 }
 $('cf').addEventListener('submit',e=>{e.preventDefault();askMe($('cq').value)});
