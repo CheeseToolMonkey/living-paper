@@ -1,0 +1,37 @@
+/* 各页面共用：日期、数据、Markdown */
+const KB=(()=>{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=iso(new Date());
+const md=s=>+s.slice(5,7)+"月"+ +s.slice(8,10)+"日";
+const CAT={hsr:"高铁通信",air:"空天地与卫星",sys:"系统与方法"};
+const LOG=window.LOG||{papers:[],notes:[]},T=window.TOPICS||[],W=window.WRITING||[];
+/* P 只有已经读完的论文，按读完日期倒序 */
+const P=[...(LOG.papers||[])].sort((a,b)=>b.date.localeCompare(a.date));
+const paper=id=>P.find(p=>p.id===id),topic=id=>T.find(t=>t.id===id)||W.find(t=>t.id===id);
+const notes=()=>[...LOG.notes].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
+const inl=s=>{const keep=[];const k=h=>"\u0001"+(keep.push(h)-1)+"\u0002";
+ s=s.replace(/[\u0001\u0002]/g,"");
+ s=s.replace(/`([^`]+)`/g,(_,c)=>k("<code>"+esc(c)+"</code>")).replace(/\$\$([^$]+)\$\$/g,(_,c)=>k('<span class="mx" data-d="1">'+esc(c)+"</span>")).replace(/\$([^$\n]+)\$/g,(_,c)=>k('<span class="mx">'+esc(c)+"</span>"));
+ const ok=u=>/^https:\/\//i.test(u)||!/^[a-z][a-z0-9+.-]*:|^\/\//i.test(u);
+ s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>ok(u)?k('<img loading="lazy" src="'+esc(u)+'" alt="'+esc(a)+'">'):m).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>ok(u)?k('<a href="'+esc(u)+'">'+esc(a)+"</a>"):m);
+ return esc(s).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[i])};
+const mark=src=>{const L=String(src||"").replace(/\r/g,"").split("\n");let h="",i=0;const li=/^\s*([-*]|\d+[.、])\s+/;
+ const blk=l=>!l.trim()||/^#{1,6}\s/.test(l)||li.test(l)||/^>/.test(l)||/^```/.test(l)||/^\$\$/.test(l);
+ while(i<L.length){const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(/^```/.test(l)){let b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;h+="<pre><code>"+esc(b.join("\n"))+"</code></pre>";continue}
+  if(/^\$\$/.test(l)){let b=l;while(!/\$\$\s*$/.test(b.slice(2))&&i+1<L.length)b+="\n"+L[++i];i++;h+="<div>"+inl(b)+"</div>";continue}
+  if(/^#{1,6}\s/.test(l)){h+="<h4>"+inl(l.replace(/^#+\s/,""))+"</h4>";i++;continue}
+  if(li.test(l)){const o=/^\s*\d/.test(l);let b="";while(i<L.length&&li.test(L[i])&&/^\s*\d/.test(L[i])===o)b+="<li>"+inl(L[i++].replace(li,""))+"</li>";h+=o?"<ol>"+b+"</ol>":"<ul>"+b+"</ul>";continue}
+  if(/^>/.test(l)){let b=[];while(i<L.length&&/^>/.test(L[i]))b.push(inl(L[i++].replace(/^>\s?/,"")));h+="<blockquote>"+b.join("<br>")+"</blockquote>";continue}
+  let b=[l];i++;while(i<L.length&&!blk(L[i]))b.push(L[i++]);h+="<p>"+inl(b.join("\n")).replace(/\n/g,"<br>")+"</p>"}
+ return h};
+/* 有公式时才加载 KaTeX */
+let kt;const math=root=>{const m=[...root.querySelectorAll(".mx:not([data-ok])")];if(!m.length)return;
+ kt=kt||new Promise((r,j)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="vendor/katex/katex.min.css";document.head.append(c);const s=document.createElement("script");s.src="vendor/katex/katex.min.js";s.onload=r;s.onerror=j;document.head.append(s)});
+ kt.then(()=>m.forEach(e=>{e.dataset.ok=1;katex.render(e.textContent,e,{throwOnError:false,displayMode:!!e.dataset.d})})).catch(()=>{})};
+const plain=s=>String(s||"").replace(/```[\s\S]*?```/g," ").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^#+\s.*$/gm," ").replace(/[*`>$]/g,"").replace(/\s+/g," ").trim();
+/* 还没有读完的论文时，导航里不出现“已读论文” */
+document.querySelectorAll("[data-need=papers]").forEach(e=>e.hidden=!P.length);
+return{esc,iso,today,md,CAT,P,T,W,LOG,paper,topic,notes,mark,math,plain}})();

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==="http:"&&/zhaoxingwang\.cn$/.test(location.hostname))location.replace("https://www.zhaoxingwang.cn"+location.pathname+location.search+location.hash);</script>
+<title>写学习记录</title>
+<meta name="claude:search" content="给网站作者自己用的编辑页：写笔记、勾选读完的论文、预览，然后导出 log.js。">
+<meta name="description" content="给网站作者自己用的编辑页：写笔记、勾选读完的论文、预览，然后导出 log.js。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=Spectral:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html">首页</a><a href="papers.html" data-need="papers" hidden>已读论文</a><a href="topics.html">知识地图</a><a href="record.html">学习记录</a></div></div></nav>
+<main>
+<div class="in hd"><h1>写学习记录</h1><p>写好后导出 log.js，上传到 GitHub 仓库的 data 文件夹，覆盖原文件，网站就会更新。导出的内容会公开。</p></div>
+<div class="in"><div class="war" id="cf" hidden><p>网站上的记录比这里的草稿新，请选择用哪一份继续。没选的那份草稿会丢失。</p><button type="button" id="cs">用网站上的</button> <button type="button" id="cd">用我的草稿</button></div>
+<div class="ed"><form id="f"><h2 id="fh">新记录</h2><div class="rw"><div><label for="ty">类型</label><select id="ty"><option>论文笔记</option><option>概念笔记</option><option>写作练习</option><option>实验记录</option><option>每周回顾</option><option>节点</option></select></div><div><label for="da">日期</label><input type="date" id="da" required></div></div>
+<p><label for="ti">标题</label><input id="ti" required maxlength="80"></p><p><label for="pa">对应论文</label><select id="pa"></select></p>
+<span class="lb" id="tl">相关主题</span><div class="ck" id="tc" role="group" aria-labelledby="tl"></div>
+<label for="bo">正文</label><textarea id="bo" required></textarea><p class="mut">支持 Markdown：## 小标题、- 列表、**加粗**、[文字](链接)。公式写在 $ 之间，例如 $f_d = v f_c / c$。</p>
+<div class="bt"><button class="pri" type="submit" id="sv">存入草稿</button><button type="button" id="nw">清空表单</button><button type="button" id="tm">填入模板</button></div><p id="ms" aria-live="polite"></p></form>
+<div><h2>预览</h2><div class="pv md" id="pv"></div>
+<h2 style="margin-top:28px">读完的论文</h2><p class="mut">勾选后按今天的日期记录，可以再改日期。没勾选的不会出现在网站上。</p><div class="ck" id="dc" style="display:block;max-height:260px"></div>
+<details id="ad"><summary style="cursor:pointer;min-height:44px">添加列表里没有的论文</summary><p><label for="xt">题目</label><input id="xt"></p><div class="rw"><div><label for="xa">作者</label><input id="xa"></div><div><label for="xv">出处，如 2026 TWC</label><input id="xv"></div></div><p><label for="xo">一句话介绍</label><input id="xo"></p><div class="rw"><div><label for="xc">类别</label><select id="xc"><option value="hsr">高铁通信</option><option value="air">空天地与卫星</option><option value="sys">系统与方法</option></select></div><div><label for="xm">读法</label><select id="xm"><option>精读</option><option>泛读</option></select></div></div><p class="mut">相关主题会取左边已勾选的主题。</p><button type="button" id="xs">记为已读</button><p id="xe" aria-live="polite"></p></details>
+<h2 style="margin-top:28px">导出</h2><p class="mut" id="ex"></p><div class="bt"><button type="button" class="pri" id="dl">下载 log.js</button><button type="button" id="cp">复制全部内容</button></div>
+<h2 style="margin-top:28px">已有的记录</h2><ul class="ls2" id="nl"></ul></div></div></div>
+</main>
+<footer><div class="in">王兆星 · 西安科技大学计算机科学与技术硕士研究生</div></footer>
+<script src="data/topics.js"></script>
+<script src="data/log.js"></script>
+<script src="data/catalog.js"></script><script src="site.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),{esc,T,W}=KB,CT=window.CATALOG||[],K="kb_draft_v2",site=JSON.parse(JSON.stringify(KB.LOG));
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+site.papers=site.papers||[];const read=id=>S.data.papers.find(p=>p.id===id),lib=()=>[...S.data.papers.filter(p=>!CT.some(c=>c.id===p.id)),...CT];
+let D=get(),S={data:site,bases:[site.rev],dirty:false},eid=null,hold=false;
+const keep=()=>{if(hold)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){$("ms").textContent="浏览器不允许保存草稿，请写完就导出。"}};
+if(D&&D.data&&D.dirty&&D.out!==site.rev){if(D.bases.includes(site.rev))S=D;else{hold=true;$("cf").hidden=false}}
+const TPL={"论文笔记":"## 一句话总结\n\n\n## 它解决什么问题\n\n\n## 关键方法\n\n\n## 还没弄懂的地方\n\n\n## 对我的启发\n","概念笔记":"## 用自己的话解释\n\n\n## 一个具体例子\n\n\n## 以前的误解\n","写作练习":"## 我的句子\n\n\n## 修改后\n\n\n## 学到了什么\n","实验记录":"## 想验证什么\n\n\n## 怎么做的\n\n\n## 看到了什么\n\n\n## 下一步\n","每周回顾":"## 这周弄懂了什么\n\n\n## 改变了哪些看法\n\n\n## 下周要弄懂什么\n","节点":""};
+const opts=()=>{const v=$("pa").value;$("pa").innerHTML='<option value="">无</option>'+lib().map(p=>'<option value="'+esc(p.id)+'">'+esc(p.t)+"</option>").join("");$("pa").value=v};opts();
+$("tc").innerHTML=[...T,...W].map(t=>'<label><input type="checkbox" value="'+t.id+'">'+esc(t.t)+"</label>").join("");
+const pv=()=>{$("pv").innerHTML=KB.mark($("bo").value)||'<span class="mut">正文会显示在这里</span>';KB.math($("pv"))};
+const isT=()=>!$("bo").value.trim()||Object.values(TPL).includes($("bo").value);
+const reset=()=>{eid=null;$("fh").textContent="新记录";$("sv").textContent="存入草稿";$("ti").value="";$("pa").value="";$("da").value=KB.iso(new Date());$("tc").querySelectorAll("input").forEach(c=>c.checked=false);$("bo").value=TPL[$("ty").value];pv()};
+const list=()=>{$("nl").innerHTML=[...S.data.notes].sort((a,b)=>b.date.localeCompare(a.date)).map(n=>"<li><h3>"+esc(n.title)+'</h3><p class="mut">'+esc(n.date)+"，"+esc(n.type)+'</p><div class="bt"><button type="button" data-e="'+esc(n.id)+'">修改</button><button type="button" data-x="'+esc(n.id)+'">删除</button></div></li>').join("");
+opts();$("dc").innerHTML=lib().map(p=>{const d=read(p.id);return'<div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><label><input type="checkbox" data-d="'+esc(p.id)+'"'+(d?" checked":"")+">"+esc(p.t)+"</label>"+(d?'<input type="date" data-dt="'+esc(p.id)+'" value="'+esc(d.date)+'" aria-label="'+esc(p.t)+'，读完日期" style="width:150px;flex:none">':"")+"</div>"}).join("");
+$("ex").textContent=S.dirty?"草稿里有还没导出的改动，或导出后还没上传。":"目前和网站上的内容一致。"};
+const touch=()=>{S.dirty=true;S.out=null;keep();list()};
+$("ty").onchange=()=>{if(isT()){$("bo").value=TPL[$("ty").value];pv()}};
+$("tm").onclick=()=>{const t=TPL[$("ty").value];$("bo").value=isT()?t:$("bo").value+"\n\n"+t;pv()};
+$("bo").oninput=pv;$("nw").onclick=()=>{reset();$("ms").textContent=""};
+$("f").onsubmit=e=>{e.preventDefault();if(hold){$("ms").textContent="请先在页面上方选择用哪一份记录。";return}
+const n={id:eid,date:$("da").value,type:$("ty").value,title:$("ti").value.trim(),paper:$("pa").value||null,topics:[...$("tc").querySelectorAll(":checked")].map(c=>c.value),body:$("bo").value.replace(/^## .*\n(?=\s*(## |$(?![\s\S])))/gm,"").trim()};
+if(!n.title||!n.body){$("ms").textContent="标题和正文都要写。";return}
+if(eid){S.data.notes=S.data.notes.map(x=>x.id===eid?n:x)}else{const b=n.date.replace(/-/g,"");let i=1;while(S.data.notes.some(x=>x.id===b+"-"+i))i++;n.id=b+"-"+i;S.data.notes.push(n)}
+touch();reset();$("ms").textContent=n.paper&&!read(n.paper)?"已存入草稿。对应的论文还没勾选读完，网站上暂时不会显示论文名。":"已存入草稿。写完后记得导出并上传。"};
+let arm=null;$("nl").onclick=e=>{const b=e.target.closest("button");if(!b||hold)return;if(b.dataset.x){if(arm!==b){arm=b;b.textContent="再点一次确认删除";return}S.data.notes=S.data.notes.filter(n=>n.id!==b.dataset.x);if(eid===b.dataset.x)reset();touch();return}
+const n=S.data.notes.find(x=>x.id===b.dataset.e);eid=n.id;$("fh").textContent="修改记录";$("sv").textContent="保存修改";$("ty").value=n.type;$("da").value=n.date;$("ti").value=n.title;$("pa").value=n.paper||"";$("tc").querySelectorAll("input").forEach(c=>c.checked=(n.topics||[]).includes(c.value));$("bo").value=n.body;pv();$("f").scrollIntoView()};
+$("dc").onchange=e=>{const t=e.target;if(hold){list();return}if(t.dataset.d){if(t.checked)S.data.papers.push({...CT.find(p=>p.id===t.dataset.d),date:KB.iso(new Date())});else if(CT.some(p=>p.id===t.dataset.d)||t.dataset.sure)S.data.papers=S.data.papers.filter(p=>p.id!==t.dataset.d);else{t.checked=true;t.dataset.sure=1;$("xe").textContent="这篇是手动添加的，取消后会删除它的信息。再点一次确认。";$("ad").open=true;return}}else if(t.dataset.dt&&t.value)read(t.dataset.dt).date=t.value;touch()};
+$("xs").onclick=()=>{if(hold)return;const t=$("xt").value.trim();if(!t){$("xe").textContent="请填写题目。";return}S.data.papers.push({id:"x"+Date.now().toString(36),t,en:"",a:$("xa").value.trim(),v:$("xv").value.trim(),c:$("xc").value,m:$("xm").value,one:$("xo").value.trim(),topics:[...$("tc").querySelectorAll(":checked")].map(c=>c.value),date:KB.iso(new Date())});["xt","xa","xv","xo"].forEach(i=>$(i).value="");touch();$("xe").textContent="已记为已读。"};
+const out=()=>{const rev=new Date().toISOString();S.data.rev=rev;S.bases=[...S.bases,rev].slice(-30);S.out=rev;keep();return"/* 学习记录。用 write.html 写好后导出，覆盖这个文件即可；也可以直接改。papers 只放已经读完的论文。 */\nwindow.LOG="+JSON.stringify(S.data,null,2)+";\n"};
+$("dl").onclick=()=>{if(hold)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"text/javascript"}));a.download="log.js";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("ex").textContent="已导出。把 log.js 上传到仓库的 data 文件夹，覆盖原文件。"};
+$("cp").onclick=()=>{if(hold)return;navigator.clipboard.writeText(out()).then(()=>$("ex").textContent="已复制。在 GitHub 上打开 data/log.js，全选替换后提交。",()=>$("ex").textContent="浏览器不允许复制，请用下载。")};
+$("cs").onclick=()=>{hold=false;$("cf").hidden=true;S={data:site,bases:[site.rev],dirty:false};keep();list()};
+$("cd").onclick=()=>{hold=false;$("cf").hidden=true;S=D;S.bases.push(site.rev);keep();list()};
+/* 没存的正文：网页刷新后恢复 */
+const F=["ty","da","ti","pa","bo"],snap=()=>({eid,v:F.map(i=>$(i).value),t:[...$("tc").querySelectorAll(":checked")].map(c=>c.value)});
+const put=s=>{if(!s||!s.v)return;eid=S.data.notes.some(n=>n.id===s.eid)?s.eid:null;F.forEach((i,k)=>$(i).value=s.v[k]);$("tc").querySelectorAll("input").forEach(c=>c.checked=s.t.includes(c.value));if(eid){$("fh").textContent="修改记录";$("sv").textContent="保存修改"}pv()};
+reset();list();try{put(JSON.parse(sessionStorage.getItem(K+"_f")))}catch(e){}
+const sv=()=>{try{sessionStorage.setItem(K+"_f",JSON.stringify(snap()))}catch(e){}};$("f").addEventListener("input",sv);["submit","click"].forEach(x=>$("f").addEventListener(x,()=>setTimeout(sv)));$("nl").addEventListener("click",()=>setTimeout(sv));
+}
+</script>
+</body>
+</html>

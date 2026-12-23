@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==="http:"&&/zhaoxingwang\.cn$/.test(location.hostname))location.replace("https://www.zhaoxingwang.cn"+location.pathname+location.search+location.hash);</script>
+<title>学习记录 · 王兆星</title>
+<meta name="claude:search" content="按时间倒序的学习记录：论文笔记、概念笔记、写作练习、每周回顾和重要节点，可以按类型筛选和搜索。">
+<meta name="description" content="按时间倒序的学习记录：论文笔记、概念笔记、写作练习、每周回顾和重要节点，可以按类型筛选和搜索。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=Spectral:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html">首页</a><a href="papers.html" data-need="papers" hidden>已读论文</a><a href="topics.html">知识地图</a><a href="record.html" aria-current="page">学习记录</a></div></div></nav>
+<main>
+<div class="in hd"><h1>学习记录</h1><dl class="fig" id="fg"></dl></div>
+<div class="in"><div class="fl" id="fl"><input type="search" id="q" placeholder="搜索记录" aria-label="搜索记录"><select id="ft" aria-label="类型"></select></div><p class="mut" id="ct" aria-live="polite"></p><div id="ls"></div></div>
+</main>
+<footer><div class="in">王兆星 · 西安科技大学计算机科学与技术硕士研究生</div></footer>
+<script src="data/topics.js"></script>
+<script src="data/log.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),{esc,P}=KB,N=KB.notes(),D=P;
+const all=[...N,...D.map(p=>({id:"done-"+p.id,date:p.date,type:"读完",p}))].sort((a,b)=>b.date.localeCompare(a.date));
+const wr=N.filter(n=>n.type!=="节点"),tp=new Set(wr.flatMap(n=>n.topics||[]));
+$("fg").hidden=!(D.length||wr.length);$("fg").innerHTML=[["读完的论文",D.length],["笔记",wr.length],["涉及的主题",new Set([...tp,...D.flatMap(p=>p.topics||[])]).size]].map(([a,b])=>"<div><dt>"+a+"</dt><dd>"+b+"</dd></div>").join("");
+$("ft").innerHTML='<option value="">全部类型</option>'+[...new Set(all.map(x=>x.type))].map(t=>"<option>"+esc(t)+"</option>").join("");
+$("fl").hidden=all.length<4;
+let h="",m="";for(const x of all){const k=x.date.slice(0,7);if(k!==m){if(m)h+="</div>";m=k;h+='<div class="gp"><h2 class="mh">'+k.slice(0,4)+" 年 "+ +k.slice(5)+" 月</h2>"}
+if(x.p)h+='<article class="en2 min" data-t="读完" data-s="'+esc((x.p.t+" "+x.p.en).toLowerCase())+'"><time datetime="'+esc(x.date)+'">'+KB.md(x.date)+'</time><h3>读完论文：<a href="papers.html#p-'+esc(x.p.id)+'">'+esc(x.p.t)+"</a></h3></article>";
+else{const p=x.paper&&KB.paper(x.paper);h+='<article class="en2" id="n-'+esc(x.id)+'" data-t="'+esc(x.type)+'" data-s="'+esc((x.title+" "+x.body).toLowerCase())+'"><time datetime="'+esc(x.date)+'">'+KB.md(x.date)+'</time><div><h3><a href="#n-'+esc(x.id)+'" style="color:inherit;text-decoration:none">'+esc(x.title)+'</a></h3><div class="mt"><span class="tg">'+esc(x.type)+"</span>"+(p?'<a href="papers.html#p-'+esc(p.id)+'">'+esc(p.t)+"</a>":"")+(x.topics||[]).map(i=>{const t=KB.topic(i);return t?'<a href="topics.html#'+t.id+'">'+esc(t.t)+"</a>":""}).join("")+'</div><div class="md">'+KB.mark(x.body)+"</div></div></article>"}}
+$("ls").innerHTML=h+"</div>";KB.math($("ls"));
+const flt=()=>{const q=$("q").value.trim().toLowerCase(),t=$("ft").value;let c=0;document.querySelectorAll(".en2").forEach(e=>{const ok=(!q||e.dataset.s.includes(q))&&(!t||e.dataset.t===t);e.hidden=!ok;c+=ok});document.querySelectorAll(".gp").forEach(g=>g.hidden=!g.querySelector(".en2:not([hidden])"));$("ct").textContent=q||t?(c?"共 "+c+" 条":"没有符合条件的记录"):""};
+$("q").addEventListener("input",flt);$("ft").addEventListener("input",flt);
+const go=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e){if(e.hidden){$("q").value=$("ft").value="";flt()}e.scrollIntoView()}};addEventListener("hashchange",go);go();
+}
+</script>
+</body>
+</html>
