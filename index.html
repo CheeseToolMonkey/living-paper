@@ -534,10 +534,10 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <p>卫星辅助高铁网络的混合业务调度 · 王兆星 · 内容以论文原文为准。</p>
 </div></footer>
 
-<script src="data/topics.js"></script>
-<script src="data/log.js"></script>
-<script src="data/catalog.js"></script>
-<script src="site.js"></script>
+<script src="data/topics.js?v=20261223-5"></script>
+<script>document.write('<script src="data/log.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
+<script src="data/catalog.js?v=20261223-5"></script>
+<script src="site.js?v=20261223-5"></script>
 <script>
 /* 最近的学习：笔记和读完的论文，取最新五条 */
 {const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:KB.plain(n.body)})),...KB.P.map(p=>({d:p.date,h:"record.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);

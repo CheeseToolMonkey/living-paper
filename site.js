@@ -1,3 +1,10 @@
+/* 版本检查：version.txt 和本文件网址里的 v 不同，说明浏览器用了缓存的旧页面，取回新页面后刷新一次 */
+(()=>{const s=document.currentScript,v=s&&new URL(s.src).searchParams.get("v");
+fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(async t=>{t=t.trim();
+ if(!/^[\w-]{1,20}$/.test(t)||t===v||sessionStorage.getItem("kb_ver")===t)return;
+ sessionStorage.setItem("kb_ver",t);
+ await Promise.all(["./","index.html","writing.html","record.html","write.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+ location.reload()}).catch(()=>{})})();
 /* 各页面共用：日期、数据、Markdown */
 const KB=(()=>{
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
