@@ -281,7 +281,7 @@ ol.pubs{padding-left:1.4em}ol.pubs li{margin:.5rem 0;line-height:1.7}
 .sn .ls a{color:var(--mut);text-decoration:none;font-size:15px;line-height:54px;border-bottom:2px solid transparent;white-space:nowrap}
 .sn .ls a:hover{color:var(--em)}.sn .ls a[aria-current]{color:var(--ink);border-color:var(--em)}
 @media(max-width:640px){.sn .in{display:block}.sn .br{display:none}.sn .ls{gap:4px;justify-content:space-between}.sn .ls a{font-size:14px;line-height:48px}}
-nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:max(5vw,16px)}.sn .in{max-width:1240px;padding:0}[hidden]{display:none!important}.lrn{list-style:none;padding:0;margin:0;max-width:none}.lrn li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;margin:0;border-bottom:1px solid var(--ln)}.lrn h3{margin:0;font-size:17px}.lrn p{margin:2px 0 0;font-size:15px}.lrn a{text-underline-offset:3px}@media(max-width:600px){.lrn li{grid-template-columns:minmax(0,1fr)}}.sn .ls a{padding:0;border-radius:0}.sn .ls a[aria-current]{border-color:var(--emk)}
+nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:max(5vw,16px)}.sn .in{max-width:1240px;padding:0}[hidden]{display:none!important}.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;margin:28px 0 12px}.me .qq{font:600 20px/1.6 Spectral,"Noto Serif SC","Songti SC",serif;margin-bottom:8px}@media(max-width:820px){.me{grid-template-columns:minmax(0,1fr)}}.lrn .im{display:block;margin-top:10px;max-width:420px}.lrn .im img{display:block;width:100%;height:auto;border:1px solid var(--ln)}.lrn{list-style:none;padding:0;margin:0;max-width:none}.lrn li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;margin:0;border-bottom:1px solid var(--ln)}.lrn h3{margin:0;font-size:17px}.lrn p{margin:2px 0 0;font-size:15px}.lrn a{text-underline-offset:3px}@media(max-width:600px){.lrn li{grid-template-columns:minmax(0,1fr)}}.sn .ls a{padding:0;border-radius:0}.sn .ls a[aria-current]{border-color:var(--emk)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -298,6 +298,17 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <p class="pos">硕士研究生 · 计算机科学与技术 · 西安科技大学</p>
 <p class="pos">指导教师：张婧（西安科技大学计算机科学与技术学院）· 张尧（西北工业大学计算机学院）</p>
 <p class="lk"><a href="#route">研究路线</a><a href="#pubs">论文</a><a href="#plan">研究计划</a><a href="#ask0">问答</a></p>
+</div>
+<div class="me">
+<div>
+<h2 class="h">为什么研究高铁通信</h2>
+<p>当初选择高铁，是想研究通信相关的领域。后来才慢慢涉及空天地一体化的内容。</p>
+</div>
+<div>
+<h2 class="h">最近在想的问题</h2>
+<p class="qq">调度器每秒做一次决定，做决定时却看不到这一秒的信道。这时该依据什么？</p>
+<p>手里有两样东西：中继自己刚测到的信号，和同一列车前方中继在同一位置的记录，好比车头替车尾看路。前者代表不了接下来的一整秒，后者也不能当作真实的信道。各自该信多少，我还没有答案。<a href="#tappo">这项研究的思路</a></p>
+</div>
 </div>
 <div class="cols">
 <div>
@@ -534,14 +545,14 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <p>卫星辅助高铁网络的混合业务调度 · 王兆星 · 内容以论文原文为准。</p>
 </div></footer>
 
-<script src="data/topics.js?v=20261223-5"></script>
+<script src="data/topics.js?v=20261223-6"></script>
 <script>document.write('<script src="data/log.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
-<script src="data/catalog.js?v=20261223-5"></script>
-<script src="site.js?v=20261223-5"></script>
+<script src="data/catalog.js?v=20261223-6"></script>
+<script src="site.js?v=20261223-6"></script>
 <script>
 /* 最近的学习：笔记和读完的论文，取最新五条 */
-{const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:KB.plain(n.body)})),...KB.P.map(p=>({d:p.date,h:"record.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
-document.getElementById("lrn").innerHTML=x.map(i=>'<li><span class="mut">'+KB.md(i.d)+'<br>'+e(i.k)+'</span><div><h3><a href="'+e(i.h)+'">'+e(i.t)+"</a></h3><p>"+e(i.b.slice(0,120))+(i.b.length>120?"……":"")+"</p></div></li>").join("")}
+{const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:n.body.split(/\n\s*\n/).map(KB.plain).find(Boolean)||"",m:/!\[([^\]]*)\]\((figs\/[^)\s]+)\)/.exec(n.body)})),...KB.P.map(p=>({d:p.date,h:"record.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
+document.getElementById("lrn").innerHTML=x.map(i=>'<li><span class="mut">'+KB.md(i.d)+'<br>'+e(i.k)+'</span><div><h3><a href="'+e(i.h)+'">'+e(i.t)+"</a></h3><p>"+e(i.b.slice(0,120))+(i.b.length>120?"……":"")+"</p>"+(i.m?'<a class="im" href="'+e(i.h)+'"><img loading="lazy" src="'+e(i.m[2])+'" alt="'+e(i.m[1])+'"></a>':"")+"</div></li>").join("")}
 </script>
 <script>
 {

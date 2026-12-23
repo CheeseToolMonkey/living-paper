@@ -47,7 +47,7 @@ button.pri{background:var(--em);border-color:var(--em);color:var(--onem)}
 .en2 .mt{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;margin:4px 0 8px;color:var(--mut)}
 .en2.min{padding:12px 0}.en2.min h3{font-size:16px}
 @media(max-width:640px){.en2{grid-template-columns:minmax(0,1fr);gap:2px}}
-.md{max-width:44em;overflow-wrap:anywhere}.md>:last-child{margin-bottom:0}.md h4{font-size:16px;margin:16px 0 4px}.md ul,.md ol{padding-left:1.4em;margin:0 0 12px}.md img{max-width:100%;background:#fff}.md blockquote{margin:0 0 12px;padding-left:14px;border-left:1px solid var(--mut);color:var(--mut)}.md code{background:var(--card);padding:1px 5px;font-size:.92em}.md pre{background:var(--card);padding:12px;overflow-x:auto}.md pre code{padding:0}.md .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.md{max-width:44em;overflow-wrap:anywhere}.md>:last-child{margin-bottom:0}.md h4{font-size:16px;margin:16px 0 4px}.md ul,.md ol{padding-left:1.4em;margin:0 0 12px}.md img{display:block;max-width:100%;height:auto;border:1px solid var(--ln)}.md blockquote{margin:0 0 12px;padding-left:14px;border-left:1px solid var(--mut);color:var(--mut)}.md code{background:var(--card);padding:1px 5px;font-size:.92em}.md pre{background:var(--card);padding:12px;overflow-x:auto}.md pre code{padding:0}.md .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 /* 写记录 */
 .ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
 @media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
