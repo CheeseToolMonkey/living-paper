@@ -3,31 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.protocol==="http:"&&/zhaoxingwang\.cn$/.test(location.hostname))location.replace("https://www.zhaoxingwang.cn"+location.pathname+location.search+location.hash);</script>
-<title>知识地图 · 王兆星</title>
-<meta name="claude:search" content="王兆星在学的知识主题：无线信道、卫星与移动网络、优化与学习方法、学术写作。每个主题写明想弄懂的问题，并连到读过的论文和笔记。">
-<meta name="description" content="王兆星在学的知识主题：无线信道、卫星与移动网络、优化与学习方法、学术写作。每个主题写明想弄懂的问题，并连到读过的论文和笔记。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=Spectral:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="site.css">
+<title>学习记录 · 王兆星</title>
+<meta name="robots" content="noindex">
+<script>location.replace((/^#w\d+$/.test(location.hash)?"writing.html":"record.html")+(location.hash||"#papers"));</script>
 </head>
-<body>
-<nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html">首页</a><a href="papers.html" data-need="papers" hidden>已读论文</a><a href="topics.html" aria-current="page">知识地图</a><a href="record.html">学习记录</a></div></div></nav>
-<main>
-<div class="in hd"><h1>知识地图</h1><p>我在学的主题，以及每个主题想弄懂的问题。读过的论文和写过的笔记会列在对应主题下面。</p></div><div class="in" id="g"></div>
-<section><div class="in"><h2 class="mh">学术写作</h2><div class="tps" id="wr"></div></div></section>
-</main>
-<footer><div class="in">王兆星 · 西安科技大学计算机科学与技术硕士研究生</div></footer>
-<script src="data/topics.js"></script>
-<script src="data/log.js"></script>
-<script src="site.js"></script>
-<script>
-{
-const {esc,T,W,P}=KB,all=KB.notes();
-const nl=id=>{const a=P.filter(p=>(p.topics||[]).includes(id)).map(p=>'<li>论文：<a href="papers.html#p-'+esc(p.id)+'">'+esc(p.t)+"</a></li>").concat(all.filter(x=>(x.topics||[]).includes(id)).map(x=>'<li>笔记：<a href="record.html#n-'+esc(x.id)+'">'+esc(x.title)+"</a></li>"));return a.length?'<ul class="nl">'+a.join("")+"</ul>":""};
-document.getElementById("g").innerHTML=[...new Set(T.map(t=>t.g))].map(g=>'<h2 class="mh">'+g+'</h2><div class="tps">'+T.filter(t=>t.g===g).map(t=>'<article class="tp" id="'+t.id+'"><h3>'+esc(t.t)+"</h3><p>"+esc(t.q)+"</p>"+nl(t.id)+"</article>").join("")+"</div>").join("");
-document.getElementById("wr").innerHTML=W.map(t=>'<article class="tp" id="'+t.id+'"><h3>'+esc(t.t)+'</h3><p class="mut">'+esc(t.b)+"</p>"+nl(t.id)+"</article>").join("");
-const go=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()};addEventListener("hashchange",go);go();
-}
-</script>
-</body>
+<body><p>这一页已并入<a href="record.html#papers">学习记录</a>。</p></body>
 </html>

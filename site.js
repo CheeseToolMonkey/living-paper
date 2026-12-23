@@ -6,9 +6,14 @@ const today=iso(new Date());
 const md=s=>+s.slice(5,7)+"月"+ +s.slice(8,10)+"日";
 const CAT={hsr:"高铁通信",air:"空天地与卫星",sys:"系统与方法"};
 const LOG=window.LOG||{papers:[],notes:[]},T=window.TOPICS||[],W=window.WRITING||[];
-/* P 只有已经读完的论文，按读完日期倒序 */
-const P=[...(LOG.papers||[])].sort((a,b)=>b.date.localeCompare(a.date));
-const paper=id=>P.find(p=>p.id===id),topic=id=>T.find(t=>t.id===id)||W.find(t=>t.id===id);
+/* P 只有已经读完的论文，按读完日期倒序；题目等信息以论文清单为准 */
+const P=(LOG.papers||[]).map(p=>({...p,...(window.CATALOG||[]).find(c=>c.id===p.id)})).sort((a,b)=>b.date.localeCompare(a.date));
+/* U 是待读：清单和手动添加的论文里，还没有记为读完的 */
+const U=[...(window.CATALOG||[]),...(LOG.extra||[])].filter(c=>!P.some(p=>p.id===c.id));
+const paper=id=>P.find(p=>p.id===id)||U.find(p=>p.id===id),topic=id=>T.find(t=>t.id===id)||W.find(t=>t.id===id);
+/* 主题所在的页面 */
+const th=t=>(W.includes(t)?"writing.html#":"record.html#")+t.id;
+const url=u=>/^https:\/\//i.test(u||"")?u:"";
 const notes=()=>[...LOG.notes].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
 const inl=s=>{const keep=[];const k=h=>"\u0001"+(keep.push(h)-1)+"\u0002";
  s=s.replace(/[\u0001\u0002]/g,"");
@@ -32,6 +37,4 @@ let kt;const math=root=>{const m=[...root.querySelectorAll(".mx:not([data-ok])")
  kt=kt||new Promise((r,j)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="vendor/katex/katex.min.css";document.head.append(c);const s=document.createElement("script");s.src="vendor/katex/katex.min.js";s.onload=r;s.onerror=j;document.head.append(s)});
  kt.then(()=>m.forEach(e=>{e.dataset.ok=1;katex.render(e.textContent,e,{throwOnError:false,displayMode:!!e.dataset.d})})).catch(()=>{})};
 const plain=s=>String(s||"").replace(/```[\s\S]*?```/g," ").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^#+\s.*$/gm," ").replace(/[*`>$]/g,"").replace(/\s+/g," ").trim();
-/* 还没有读完的论文时，导航里不出现“已读论文” */
-document.querySelectorAll("[data-need=papers]").forEach(e=>e.hidden=!P.length);
-return{esc,iso,today,md,CAT,P,T,W,LOG,paper,topic,notes,mark,math,plain}})();
+return{esc,iso,today,md,CAT,P,U,T,W,th,url,LOG,paper,topic,notes,mark,math,plain}})();

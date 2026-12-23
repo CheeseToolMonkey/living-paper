@@ -33,21 +33,14 @@ button.pri{background:var(--em);border-color:var(--em);color:var(--onem)}
 .fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0;border-block:1px solid var(--ln)}
 .fig div{padding:14px 16px 12px 0}.fig dd{margin:0;font:600 30px/1.2 Spectral,serif}.fig dd small{font-size:16px;color:var(--mut);font-weight:500}.fig dt{font-size:14px;color:var(--mut)}
 /* 论文列表 */
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fl input{flex:1 1 200px}.fl select{flex:0 1 auto}
-.pp{border-bottom:1px solid var(--ln)}
-.pp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0}
+.pp{border-bottom:1px solid var(--ln);scroll-margin-top:72px}.wl .pp:last-child{border-bottom:0}
+.pp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:10px 0}
 .pp summary::-webkit-details-marker{display:none}
-.pp summary:hover h3{color:var(--em)}
-.pp .bd{padding:0 0 18px 110px}.pp .en{font-size:15px;margin-bottom:4px}
-.pp .tg{justify-self:end}
-@media(max-width:640px){.pp summary{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.pp .dt{grid-column:1/-1}.pp .bd{padding-left:0}}
+.pp h4{font:500 16px/1.5 Inter,"Noto Sans SC",sans-serif;margin:0}.pp summary:hover h4,.pp[open] h4{color:var(--em)}
+.pp .bd{padding:0 0 14px}.pp .bd p{font-size:15px;margin:0 0 8px}.pp .bd .mut{font-size:14px}
+.jp a{margin-right:20px;font-size:15px}
 .mh{font-size:20px;margin:30px 0 0;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
-/* 知识地图 */
-.tps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 40px}
-.tp{padding:16px 0;border-bottom:1px solid var(--ln);scroll-margin-top:72px}
-.tp h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.tp p{font-size:15px;margin:4px 0 8px}
-.nl{font-size:14px;margin:8px 0 0;padding:0;list-style:none}
+.nl{font-size:14px;line-height:1.5;margin:0;padding:0;list-style:none}
 /* 学习记录 */
 .en2{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--ln);scroll-margin-top:72px}
 .en2 time{font-size:14px;color:var(--mut);padding-top:3px}
@@ -67,3 +60,14 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--em);
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .pv{border:1px solid var(--ln);padding:18px}.war{border:1px solid var(--em);padding:12px 16px;margin:0 0 20px}
 footer{border-top:1px solid var(--ln);margin-top:40px;padding-block:24px 40px;font-size:14px;color:var(--mut)}
+.gh{font-size:18px;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.nl li{margin:5px 0}
+/* 学术写作 */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;list-style:none;margin:0;padding:0}
+.bk li{padding:16px 0;border-bottom:1px solid var(--ln)}.bk h3{font-size:17px}.bk p{margin:4px 0 0;font-size:15px}
+.wl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 48px;padding:26px 0;border-bottom:1px solid var(--ln);scroll-margin-top:72px}
+.wl h3{font-size:19px}.wl ul{margin:0;padding-left:1.2em}.wl li{margin-bottom:6px}
+.wl dl{margin:12px 0 0;font-size:15px;border-top:1px solid var(--ln)}.wl dl div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;padding:6px 0}.wl dl div:nth-child(2n){border-bottom:1px solid var(--ln)}.wl dt{color:var(--mut)}.wl dd{margin:0}.wl dl div:nth-child(2n) dt{color:var(--em)}
+@media(max-width:820px){.bk,.wl{grid-template-columns:minmax(0,1fr)}}
+#pl .wl{padding:18px 0}#pl .wl h3{font-size:18px}#pl .wl>div>p{font-size:15px;margin:4px 0 8px;color:var(--mut)}
+.wl .pp:first-child summary{padding-top:2px}

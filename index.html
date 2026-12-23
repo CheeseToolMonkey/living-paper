@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(location.protocol==="http:"&&/zhaoxingwang\.cn$/.test(location.hostname))location.replace("https://www.zhaoxingwang.cn"+location.pathname+location.search+location.hash);</script>
 <title>王兆星 · 研究与学习</title>
-<meta name="claude:search" content="王兆星的个人网站：首页是卫星辅助高铁网络混合业务调度的研究工作，包括研究路线、JSMTO、WIPPO、TAPPO、论文列表和问答框；另有已读论文、知识地图和学习记录。学术期刊式排版。">
+<meta name="claude:search" content="王兆星的个人网站：首页是卫星辅助高铁网络混合业务调度的研究工作，包括研究路线、JSMTO、WIPPO、TAPPO、论文列表和问答框；另有学术写作和学习记录两个栏目。学术期刊式排版。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -286,7 +286,7 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html" aria-current="page">首页</a><a href="papers.html" data-need="papers" hidden>已读论文</a><a href="topics.html">知识地图</a><a href="record.html">学习记录</a></div></div></nav>
+<nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html" aria-current="page">首页</a><a href="writing.html">学术写作</a><a href="record.html">学习记录</a></div></div></nav>
 
 <nav aria-label="研究页内栏目"><div class="scroll">
 <a href="#top">概览</a><a href="#learn">最近的学习</a><a href="#ask0">问答</a><a href="#route">研究路线</a><a href="#jsmto">JSMTO</a><a href="#prob">WIPPO</a><a href="#exp">实验</a><a href="#tappo">TAPPO</a><a href="#plan">后续计划</a><a href="#lim">讨论与局限</a><a href="#pubs">论文</a>
@@ -316,7 +316,7 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <aside>
 <h2 class="h">代表成果</h2>
 <ol class="sel">
-<li><b>WIPPO</b>：面向卫星辅助高铁网络混合业务调度的 Whittle 启发式近端策略优化<br><i>IEEE Transactions on Mobile Computing</i><span class="tg">在审</span></li>
+<li><b>WIPPO</b>：Whittle-Informed Proximal Policy Optimization for Mixed-Traffic Scheduling in Satellite-Assisted High-Speed Railway Networks<br><i>IEEE Transactions on Mobile Computing</i><span class="tg">在审</span></li>
 <li><b>JSMTO</b>：Robust PPO Scheduling with Gain Aware Graph Attention Networks for Mixed Traffic Offloading in Satellite Assisted HSR Systems<br><i>China Communications</i><span class="tg">录用</span></li>
 <li>卫星辅助高铁网络混合业务流量卸载方法<br><i>西安科技大学学报</i><span class="tg">录用</span></li>
 <li><b>TAPPO</b>：Timeliness-Aware PPO，面向信息时效的卫星子信道调度<br><i>在研工作</i><span class="tg mu">进行中</span></li>
@@ -334,7 +334,7 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <section class="band sec" id="learn"><div class="in">
 <h2>最近的学习</h2>
 <ul class="lrn" id="lrn"></ul>
-<p class="mut" style="margin-top:14px"><a href="record.html">全部学习记录</a>　<a href="papers.html" data-need="papers" hidden>已读论文</a>　<a href="topics.html">知识地图</a></p>
+<p class="mut" style="margin-top:14px"><a href="record.html">全部学习记录</a>　<a href="record.html#papers">正在学习的论文</a>　<a href="writing.html">学术写作</a></p>
 </div></section>
 
 <section class="band" id="ask0"><div class="in talk">
@@ -536,10 +536,11 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 
 <script src="data/topics.js"></script>
 <script src="data/log.js"></script>
+<script src="data/catalog.js"></script>
 <script src="site.js"></script>
 <script>
 /* 最近的学习：笔记和读完的论文，取最新五条 */
-{const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:KB.plain(n.body)})),...KB.P.map(p=>({d:p.date,h:"papers.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
+{const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:KB.plain(n.body)})),...KB.P.map(p=>({d:p.date,h:"record.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
 document.getElementById("lrn").innerHTML=x.map(i=>'<li><span class="mut">'+KB.md(i.d)+'<br>'+e(i.k)+'</span><div><h3><a href="'+e(i.h)+'">'+e(i.t)+"</a></h3><p>"+e(i.b.slice(0,120))+(i.b.length>120?"……":"")+"</p></div></li>").join("")}
 </script>
 <script>
