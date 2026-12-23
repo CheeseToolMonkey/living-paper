@@ -545,10 +545,10 @@ nav.sn{position:static;border-bottom:1px solid var(--ln)}nav.sn{padding-inline:m
 <p>卫星辅助高铁网络的混合业务调度 · 王兆星 · 内容以论文原文为准。</p>
 </div></footer>
 
-<script src="data/topics.js?v=20261223-6"></script>
+<script src="data/topics.js?v=20261223-11"></script>
 <script>document.write('<script src="data/log.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
-<script src="data/catalog.js?v=20261223-6"></script>
-<script src="site.js?v=20261223-6"></script>
+<script src="data/catalog.js?v=20261223-11"></script>
+<script src="site.js?v=20261223-11"></script>
 <script>
 /* 最近的学习：笔记和读完的论文，取最新五条 */
 {const e=KB.esc,x=[...KB.notes().map(n=>({d:n.date,h:"record.html#n-"+n.id,t:n.title,k:n.type,b:n.body.split(/\n\s*\n/).map(KB.plain).find(Boolean)||"",m:/!\[([^\]]*)\]\((figs\/[^)\s]+)\)/.exec(n.body)})),...KB.P.map(p=>({d:p.date,h:"record.html#p-"+p.id,t:p.t,k:"读完论文",b:p.one||""}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
@@ -680,5 +680,6 @@ $('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')askMe(e.t
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="snow.js?v=20261223-11"></script>
 </body>
 </html>
