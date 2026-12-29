@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(location.protocol==="http:"&&/zhaoxingwang\.cn$/.test(location.hostname))location.replace("https://www.zhaoxingwang.cn"+location.pathname+location.search+location.hash);</script>
 <title>写学习记录</title>
-<meta name="claude:search" content="给网站作者自己用的编辑页：写笔记、勾选读完的论文、预览，然后导出 log.js。">
-<meta name="description" content="给网站作者自己用的编辑页：写笔记、勾选读完的论文、预览，然后导出 log.js。">
+<meta name="claude:search" content="给网站作者自己用的编辑页：写笔记、勾选完成学习的论文、预览，然后导出 log.js。">
+<meta name="description" content="给网站作者自己用的编辑页：写笔记、勾选完成学习的论文、预览，然后导出 log.js。">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=Spectral:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="site.css?v=20261223-11">
+<link rel="stylesheet" href="site.css?v=20261229-1">
 </head>
 <body>
 <nav class="sn" aria-label="网站栏目"><div class="in"><a class="br" href="index.html">王兆星</a><div class="ls"><a href="index.html">首页</a><a href="writing.html">学术写作</a><a href="record.html">学习记录</a></div></div></nav>
@@ -22,15 +22,15 @@
 <label for="bo">正文</label><textarea id="bo" required></textarea><p class="mut">支持 Markdown：## 小标题、- 列表、**加粗**、[文字](链接)。公式写在 $ 之间，例如 $f_d = v f_c / c$。</p>
 <div class="bt"><button class="pri" type="submit" id="sv">存入草稿</button><button type="button" id="nw">清空表单</button><button type="button" id="tm">填入模板</button></div><p id="ms" aria-live="polite"></p></form>
 <div><h2>预览</h2><div class="pv md" id="pv"></div>
-<h2 style="margin-top:28px">读完的论文</h2><p class="mut">勾选后按今天的日期记录，可以再改日期。没勾选的在网站上列为待读。</p><div class="ck" id="dc" style="display:block;max-height:260px"></div>
-<details id="ad"><summary style="cursor:pointer;min-height:44px">添加列表里没有的论文</summary><p><label for="xt">英文题目全称</label><input id="xt"></p><div class="rw"><div><label for="xa">作者</label><input id="xa"></div><div><label for="xv">出处，如 2026 TWC</label><input id="xv"></div></div><p><label for="xo">一句话介绍</label><input id="xo"></p><div class="rw"><div><label for="xc">类别</label><select id="xc"><option value="hsr">高铁通信</option><option value="air">空天地与卫星</option><option value="sys">系统与方法</option></select></div></div><p class="mut">相关主题会取左边已勾选的主题。</p><p><label for="xu">官方链接，以 https:// 开头</label><input id="xu"></p><div class="bt"><button type="button" id="xs">记为已读</button><button type="button" id="xt2">加入待读</button></div><p id="xe" aria-live="polite"></p></details>
+<h2 style="margin-top:28px">完成学习的论文</h2><p class="mut">勾选后按今天的日期记录，可以再改日期。没勾选的在网站上列为待读。</p><div class="ck" id="dc" style="display:block;max-height:260px"></div>
+<details id="ad"><summary style="cursor:pointer;min-height:44px">添加列表里没有的论文</summary><p><label for="xt">英文题目全称</label><input id="xt"></p><div class="rw"><div><label for="xa">作者</label><input id="xa"></div><div><label for="xv">出处，如 2026 TWC</label><input id="xv"></div></div><p><label for="xo">一句话介绍</label><input id="xo"></p><div class="rw"><div><label for="xc">类别</label><select id="xc"><option value="hsr">高铁通信</option><option value="air">空天地与卫星</option><option value="sys">系统与方法</option></select></div></div><p class="mut">相关主题会取左边已勾选的主题。</p><p><label for="xu">官方链接，以 https:// 开头</label><input id="xu"></p><div class="bt"><button type="button" id="xs">记为完成学习</button><button type="button" id="xt2">加入待读</button></div><p id="xe" aria-live="polite"></p></details>
 <h2 style="margin-top:28px">导出</h2><p class="mut" id="ex"></p><div class="bt"><button type="button" class="pri" id="dl">下载 log.js</button><button type="button" id="cp">复制全部内容</button></div>
 <h2 style="margin-top:28px">已有的记录</h2><ul class="ls2" id="nl"></ul></div></div></div>
 </main>
 <footer><div class="in">王兆星 · 西安科技大学计算机科学与技术硕士研究生</div></footer>
-<script src="data/topics.js?v=20261223-11"></script>
+<script src="data/topics.js?v=20261229-1"></script>
 <script>document.write('<script src="data/log.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
-<script src="data/catalog.js?v=20261223-11"></script><script src="site.js?v=20261223-11"></script>
+<script src="data/catalog.js?v=20261229-1"></script><script src="site.js?v=20261229-1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),{esc,T,W}=KB,CT=window.CATALOG||[],K="kb_draft_v2",site=JSON.parse(JSON.stringify(KB.LOG));
@@ -48,7 +48,7 @@ const pv=()=>{$("pv").innerHTML=KB.mark($("bo").value)||'<span class="mut">正�
 const isT=()=>!$("bo").value.trim()||Object.values(TPL).includes($("bo").value);
 const reset=()=>{eid=null;$("fh").textContent="新记录";$("sv").textContent="存入草稿";$("ti").value="";$("pa").value="";$("da").value=KB.iso(new Date());$("tc").querySelectorAll("input").forEach(c=>c.checked=false);$("bo").value=TPL[$("ty").value];pv()};
 const list=()=>{$("nl").innerHTML=[...S.data.notes].sort((a,b)=>b.date.localeCompare(a.date)).map(n=>"<li><h3>"+esc(n.title)+'</h3><p class="mut">'+esc(n.date)+"，"+esc(n.type)+'</p><div class="bt"><button type="button" data-e="'+esc(n.id)+'">修改</button><button type="button" data-x="'+esc(n.id)+'">删除</button></div></li>').join("");
-opts();$("dc").innerHTML=lib().map(p=>{const d=read(p.id);return'<div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><label><input type="checkbox" data-d="'+esc(p.id)+'"'+(d?" checked":"")+">"+esc(p.t)+"</label>"+(d?'<input type="date" data-dt="'+esc(p.id)+'" value="'+esc(d.date)+'" aria-label="'+esc(p.t)+'，读完日期" style="width:150px;flex:none">':"")+(CT.some(c=>c.id===p.id)?"":'<button type="button" data-rm="'+esc(p.id)+'" style="flex:none">删除</button>')+"</div>"}).join("");
+opts();$("dc").innerHTML=lib().map(p=>{const d=read(p.id);return'<div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><label><input type="checkbox" data-d="'+esc(p.id)+'"'+(d?" checked":"")+">"+esc(p.t)+"</label>"+(d?'<input type="date" data-dt="'+esc(p.id)+'" value="'+esc(d.date)+'" aria-label="'+esc(p.t)+'，完成学习的日期" style="width:150px;flex:none">':"")+(CT.some(c=>c.id===p.id)?"":'<button type="button" data-rm="'+esc(p.id)+'" style="flex:none">删除</button>')+"</div>"}).join("");
 $("ex").textContent=S.dirty?"草稿里有还没导出的改动，或导出后还没上传。":"目前和网站上的内容一致。"};
 const touch=()=>{S.dirty=true;S.out=null;keep();list()};
 $("ty").onchange=()=>{if(isT()){$("bo").value=TPL[$("ty").value];pv()}};
@@ -58,14 +58,14 @@ $("f").onsubmit=e=>{e.preventDefault();if(hold){$("ms").textContent="请先在�
 const n={id:eid,date:$("da").value,type:$("ty").value,title:$("ti").value.trim(),paper:$("pa").value||null,topics:[...$("tc").querySelectorAll(":checked")].map(c=>c.value),body:$("bo").value.replace(/^## .*\n(?=\s*(## |$(?![\s\S])))/gm,"").trim()};
 if(!n.title||!n.body){$("ms").textContent="标题和正文都要写。";return}
 if(eid){S.data.notes=S.data.notes.map(x=>x.id===eid?n:x)}else{const b=n.date.replace(/-/g,"");let i=1;while(S.data.notes.some(x=>x.id===b+"-"+i))i++;n.id=b+"-"+i;S.data.notes.push(n)}
-touch();reset();$("ms").textContent=n.paper&&!read(n.paper)?"已存入草稿。对应的论文还没勾选读完，网站上仍列为待读。":"已存入草稿。写完后记得导出并上传。"};
+touch();reset();$("ms").textContent=n.paper&&!read(n.paper)?"已存入草稿。对应的论文还没勾选完成学习，网站上仍列为待读。":"已存入草稿。写完后记得导出并上传。"};
 let arm=null;$("nl").onclick=e=>{const b=e.target.closest("button");if(!b||hold)return;if(b.dataset.x){if(arm!==b){arm=b;b.textContent="再点一次确认删除";return}S.data.notes=S.data.notes.filter(n=>n.id!==b.dataset.x);if(eid===b.dataset.x)reset();touch();return}
 const n=S.data.notes.find(x=>x.id===b.dataset.e);eid=n.id;$("fh").textContent="修改记录";$("sv").textContent="保存修改";$("ty").value=n.type;$("da").value=n.date;$("ti").value=n.title;$("pa").value=n.paper||"";$("tc").querySelectorAll("input").forEach(c=>c.checked=(n.topics||[]).includes(c.value));$("bo").value=n.body;pv();$("f").scrollIntoView()};
 $("dc").onchange=e=>{const t=e.target;if(hold){list();return}if(t.dataset.d){if(t.checked)S.data.papers.push({...lib().find(p=>p.id===t.dataset.d),date:KB.iso(new Date())});else S.data.papers=S.data.papers.filter(p=>p.id!==t.dataset.d)}else if(t.dataset.dt&&t.value)read(t.dataset.dt).date=t.value;touch()};
-const addP=rd=>{if(hold)return;const t=$("xt").value.trim(),u=$("xu").value.trim();if(!t){$("xe").textContent="请填写题目。";return}if(u&&!KB.url(u)){$("xe").textContent="链接要以 https:// 开头。";return}const p={id:"x"+Date.now().toString(36),t,a:$("xa").value.trim(),v:$("xv").value.trim(),c:$("xc").value,one:$("xo").value.trim(),topics:[...$("tc").querySelectorAll(":checked")].map(c=>c.value),u};S.data.extra.push(p);if(rd)S.data.papers.push({...p,date:KB.iso(new Date())});["xt","xa","xv","xo","xu"].forEach(i=>$(i).value="");touch();$("xe").textContent=rd?"已记为已读。":"已加入待读。"};
+const addP=rd=>{if(hold)return;const t=$("xt").value.trim(),u=$("xu").value.trim();if(!t){$("xe").textContent="请填写题目。";return}if(u&&!KB.url(u)){$("xe").textContent="链接要以 https:// 开头。";return}const p={id:"x"+Date.now().toString(36),t,a:$("xa").value.trim(),v:$("xv").value.trim(),c:$("xc").value,one:$("xo").value.trim(),topics:[...$("tc").querySelectorAll(":checked")].map(c=>c.value),u};S.data.extra.push(p);if(rd)S.data.papers.push({...p,date:KB.iso(new Date())});["xt","xa","xv","xo","xu"].forEach(i=>$(i).value="");touch();$("xe").textContent=rd?"已记为完成学习。":"已加入待读。"};
 $("xs").onclick=()=>addP(true);$("xt2").onclick=()=>addP(false);
 let ar=null;$("dc").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b||hold)return;if(ar!==b){ar=b;b.textContent="确认删除";return}const i=b.dataset.rm;S.data.extra=S.data.extra.filter(p=>p.id!==i);S.data.papers=S.data.papers.filter(p=>p.id!==i);touch()};
-const out=()=>{const rev=new Date().toISOString();S.data.rev=rev;S.bases=[...S.bases,rev].slice(-30);S.out=rev;keep();return"/* 学习记录。用 write.html 写好后导出，覆盖这个文件即可；也可以直接改。papers 只放已经读完的论文。 */\nwindow.LOG="+JSON.stringify(S.data,null,2)+";\n"};
+const out=()=>{const rev=new Date().toISOString();S.data.rev=rev;S.bases=[...S.bases,rev].slice(-30);S.out=rev;keep();return"/* 学习记录。用 write.html 写好后导出，覆盖这个文件即可；也可以直接改。papers 只放已经完成学习的论文。 */\nwindow.LOG="+JSON.stringify(S.data,null,2)+";\n"};
 $("dl").onclick=()=>{if(hold)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"text/javascript"}));a.download="log.js";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("ex").textContent="已导出。把 log.js 上传到仓库的 data 文件夹，覆盖原文件。"};
 $("cp").onclick=()=>{if(hold)return;navigator.clipboard.writeText(out()).then(()=>$("ex").textContent="已复制。在 GitHub 上打开 data/log.js，全选替换后提交。",()=>$("ex").textContent="浏览器不允许复制，请用下载。")};
 $("cs").onclick=()=>{hold=false;$("cf").hidden=true;S={data:site,bases:[site.rev],dirty:false};keep();list()};

@@ -13,9 +13,9 @@ const today=iso(new Date());
 const md=s=>+s.slice(5,7)+"月"+ +s.slice(8,10)+"日";
 const CAT={hsr:"高铁通信",air:"空天地与卫星",sys:"系统与方法"};
 const LOG=window.LOG||{papers:[],notes:[]},T=window.TOPICS||[],W=window.WRITING||[];
-/* P 只有已经读完的论文，按读完日期倒序；题目等信息以论文清单为准 */
+/* P 只有已经完成学习的论文，按完成日期倒序；题目等信息以论文清单为准 */
 const P=(LOG.papers||[]).map(p=>({...p,...(window.CATALOG||[]).find(c=>c.id===p.id)})).sort((a,b)=>b.date.localeCompare(a.date));
-/* U 是待读：清单和手动添加的论文里，还没有记为读完的 */
+/* U 是待读：清单和手动添加的论文里，还没有记为完成学习的 */
 const U=[...(window.CATALOG||[]),...(LOG.extra||[])].filter(c=>!P.some(p=>p.id===c.id));
 const paper=id=>P.find(p=>p.id===id)||U.find(p=>p.id===id),topic=id=>T.find(t=>t.id===id)||W.find(t=>t.id===id);
 /* 主题所在的页面 */
